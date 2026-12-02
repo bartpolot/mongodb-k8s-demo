@@ -13,14 +13,14 @@ fi
 source "${CONFIG_FILE}"
 
 kubectl run mongo-restore --rm -i --tty --restart=Never --namespace mongodb \
-  --image=quay.io/mongodb/mongodb-enterprise-server:9.0.2-ubi8 \
+  --image=quay.io/mongodb/mongodb-enterprise-server:9.0.8-ubi8 \
   --overrides="
 {
   \"spec\": {
     \"containers\": [
       {
         \"name\": \"mongo-restore\",
-        \"image\": \"quay.io/mongodb/mongodb-enterprise-server:9.0.2-ubi8\",
+        \"image\": \"quay.io/mongodb/mongodb-enterprise-server:9.0.8-ubi8\",
         \"env\": [
           {
             \"name\": \"MONGO_PWD\",

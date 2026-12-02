@@ -1,6 +1,6 @@
 # MCK Quickstart
 
-End-to-end deployment of **MongoDB Controllers for Kubernetes (MCK `1.16.0`)**, **Ops Manager `9.0.2`**, a TLS-enabled 3-node **MongoDB `9.0.2-ent`** Replica Set (`rs0`), **MongoDB Search (`mongot`)**, and a realistic product data generator in the `mongodb` namespace.
+End-to-end deployment of **MongoDB Controllers for Kubernetes (MCK `1.16.0`)**, **Ops Manager `9.0.2`**, a TLS-enabled 3-node **MongoDB `9.0.8-ent`** Replica Set (`rs0`), **MongoDB Search (`mongot`)**, and a realistic product data generator in the `mongodb` namespace.
 
 Requires `kubectl`, `openssl`, `curl`, `sed`, and `jq` (plus `terraform` and `gcloud` if provisioning the GKE cluster from `../terraform`).
 

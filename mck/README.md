@@ -1,6 +1,6 @@
 # MongoDB Controllers for Kubernetes (MCK) Demo
 
-This directory contains a linear, numbered deployment of **MongoDB Enterprise `9.0.2`**, **Ops Manager `9.0.2`**, and **MongoDB Search (`mongot` `1.70.1`)** on Kubernetes using **MongoDB Controllers for Kubernetes (MCK `1.16.0`)**.
+This directory contains a linear, numbered deployment of **MongoDB Enterprise `9.0.8`**, **Ops Manager `9.0.2`**, and **MongoDB Search (`mongot` `1.70.6`)** on Kubernetes using **MongoDB Controllers for Kubernetes (MCK `1.16.0`)**.
 
 For a concise list of commands to deploy the stack from start to finish, see [QUICKSTART.md](QUICKSTART.md).
 
@@ -11,8 +11,8 @@ For a concise list of commands to deploy the stack from start to finish, see [QU
 All Kubernetes resources are deployed into the `mongodb` namespace:
 
 - **Operator:** `mongodb-kubernetes-operator` (`quay.io/mongodb/mongodb-kubernetes:1.16.0`) reconciling `MongoDBOpsManager`, `MongoDB`, `MongoDBUser`, and `MongoDBSearch` custom resources.
-- **Ops Manager:** `demoopsmanager` (`9.0.2`) exposed via `LoadBalancer` (`demoopsmanager-svc-ext:8080`), backed by a 3-member Application Database (`9.0.2-ubi8`) and a Backup Daemon.
-- **Replica Set:** `rs0` — 3-member MongoDB `9.0.2-ent` replica set secured with custom CA TLS (`rs0-ca`) and dual `SCRAM-SHA-256` + `X509` authentication (with `X509` Automation Agent authentication).
+- **Ops Manager:** `demoopsmanager` (`9.0.2`) exposed via `LoadBalancer` (`demoopsmanager-svc-ext:8080`), backed by a 3-member Application Database (`9.0.8-ubi8`) and a Backup Daemon.
+- **Replica Set:** `rs0` — 3-member MongoDB `9.0.8-ent` replica set secured with custom CA TLS (`rs0-ca`) and dual `SCRAM-SHA-256` + `X509` authentication (with `X509` Automation Agent authentication).
 - **Search Infrastructure:** `rs0-search` — `MongoDBSearch` resource running `mongot` with persistent storage (`10Gi` `premium-rwo`), syncing from `rs0` over TLS using the `search-sync-source` user.
 - **Sample Workloads:** A Python + `Faker` client pod (`product-client`) continuously populating `catalog.products`, plus an optional `mongorestore` script for official Atlas sample datasets.
 
@@ -37,7 +37,7 @@ Files `00_` through `17_` form the linear deployment workflow. Secret templates 
   Installs all MCK `1.16.0` `CustomResourceDefinition` manifests (`opsmanagers.mongodb.com`, `mongodb.mongodb.com`, `mongodbusers.mongodb.com`, `mongodbsearch.mongodb.com`, `mongodbmulticluster.mongodb.com`, `clustermongodbroles.mongodb.com`, `mongodbcommunity.mongodbcommunity.mongodb.com`, and `voyageais.ai.mongodb.com`). Applied before the operator so all watched resource types exist when the controller starts.
 
 - **`02_mongodb-kubernetes.yaml`**
-  Deploys the MCK `1.16.0` operator (`Deployment/mongodb-kubernetes-operator`), along with its `ServiceAccount`s (`mongodb-kubernetes-operator`, `mongodb-kubernetes-appdb`, `mongodb-kubernetes-database-pods`, `mongodb-kubernetes-ops-manager`), `Role`s, `ClusterRole`s, and bindings. Configured with Agent `109.0.2.9380-1` (for Ops Manager 9 / MongoDB 9) and `mongodb-enterprise-search:1.70.1`.
+  Deploys the MCK `1.16.0` operator (`Deployment/mongodb-kubernetes-operator`), along with its `ServiceAccount`s (`mongodb-kubernetes-operator`, `mongodb-kubernetes-appdb`, `mongodb-kubernetes-database-pods`, `mongodb-kubernetes-ops-manager`), `Role`s, `ClusterRole`s, and bindings. Configured with Agent `109.0.2.9380-1` (for Ops Manager 9 / MongoDB 9) and `mongodb-enterprise-search:1.70.6`.
 
 ---
 
@@ -47,7 +47,7 @@ Files `00_` through `17_` form the linear deployment workflow. Secret templates 
   Creates the `adminpwd` `Secret` containing the initial Ops Manager Global Owner credentials (`Username`, `Password`, `FirstName`, `LastName`) used when bootstrapping Ops Manager for the first time.
 
 - **`04_opsmgr.yaml`**
-  Deploys the `MongoDBOpsManager` custom resource (`demoopsmanager`) running Ops Manager `9.0.2` (`2` vCPU / `16Gi` RAM), an enabled Backup Daemon (`1` vCPU / `5Gi` RAM), an external `LoadBalancer` service (`demoopsmanager-svc-ext` on port `8080`), and a 3-member `SingleCluster` Application Database (`9.0.2-ubi8`). When reconciliation finishes, MCK automatically creates the global admin API key secret `mongodb-demoopsmanager-admin-key`.
+  Deploys the `MongoDBOpsManager` custom resource (`demoopsmanager`) running Ops Manager `9.0.2` (`2` vCPU / `16Gi` RAM), an enabled Backup Daemon (`1` vCPU / `5Gi` RAM), an external `LoadBalancer` service (`demoopsmanager-svc-ext` on port `8080`), and a 3-member `SingleCluster` Application Database (`9.0.8-ubi8`). When reconciliation finishes, MCK automatically creates the global admin API key secret `mongodb-demoopsmanager-admin-key`.
 
 - **`05_opsmgr_apikey_orgid.sh`**
   Automated bootstrap script that bridges Ops Manager deployment (`04_opsmgr.yaml`) and project configuration (`06_` & `07_`):
@@ -78,7 +78,7 @@ Files `00_` through `17_` form the linear deployment workflow. Secret templates 
   4. Creates `ConfigMap/rs0-ca`, `Secret/rs0-cert`, and `Secret/agent-certs` in the `mongodb` namespace.
 
 - **`09_rs.yaml`**
-  Deploys the 3-member `MongoDB` replica set `rs0` (`9.0.2-ent`, `1` vCPU / `4Gi` RAM per pod) linked to `ConfigMap/demo-project` and `Secret/apikey`. Enables persistent volumes, external `LoadBalancer` services per member (`externalAccess: {}`), TLS (`ca: rs0-ca`), `SCRAM-SHA-256` + `X509` client authentication, and `X509` Automation Agent authentication.
+  Deploys the 3-member `MongoDB` replica set `rs0` (`9.0.8-ent`, `1` vCPU / `4Gi` RAM per pod) linked to `ConfigMap/demo-project` and `Secret/apikey`. Enables persistent volumes, external `LoadBalancer` services per member (`externalAccess: {}`), TLS (`ca: rs0-ca`), `SCRAM-SHA-256` + `X509` client authentication, and `X509` Automation Agent authentication.
 
 ---
 
@@ -119,7 +119,7 @@ Files `00_` through `17_` form the linear deployment workflow. Secret templates 
 These standalone scripts are not required for the core deployment workflow:
 
 - **`util/load_sample_dataset.sh`**
-  Sources `../config.env`, launches a temporary one-off pod (`mongo-restore` using `mongodb-enterprise-server:9.0.2-ubi8`), downloads `sampledata.archive` from MongoDB's public S3 bucket, and runs `mongorestore` over TLS into `rs0` (populating `sample_mflix`, `sample_airbnb`, etc.).
+  Sources `../config.env`, launches a temporary one-off pod (`mongo-restore` using `mongodb-enterprise-server:9.0.8-ubi8`), downloads `sampledata.archive` from MongoDB's public S3 bucket, and runs `mongorestore` over TLS into `rs0` (populating `sample_mflix`, `sample_airbnb`, etc.).
 
 - **`util/rotate_server_cert.sh`**
   Regenerates a replacement server key/certificate (`certs/tls.key`, `certs/tls.csr`, `certs/tls.crt`) signed by `certs/ca.crt` and `certs/ca.key` using `certs/san.cnf`, updates `Secret/rs0-cert`, and triggers `kubectl rollout restart sts/rs0`.

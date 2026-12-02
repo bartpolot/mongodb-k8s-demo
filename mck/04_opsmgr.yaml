@@ -42,4 +42,4 @@ spec:
   applicationDatabase:
     topology: SingleCluster
     members: 3
-    version: "9.0.2-ubi8"
+    version: "9.0.8-ubi8"

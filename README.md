@@ -1,6 +1,6 @@
 # MongoDB Enterprise + Ops Manager + MongoDB Search on Kubernetes (MCK)
 
-End-to-end demo deploying **MongoDB Controllers for Kubernetes (MCK `1.16.0`)**, **Ops Manager `9.0.2`**, a 3-node TLS-secured **MongoDB Enterprise `9.0.2`** replica set (`rs0`), and **MongoDB Search (`mongot` `1.70.1`)** on a network-protected Google Kubernetes Engine (GKE) cluster.
+End-to-end demo deploying **MongoDB Controllers for Kubernetes (MCK `1.16.0`)**, **Ops Manager `9.0.2`**, a 3-node TLS-secured **MongoDB Enterprise `9.0.8`** replica set (`rs0`), and **MongoDB Search (`mongot` `1.70.6`)** on a network-protected Google Kubernetes Engine (GKE) cluster.
 
 ---
 

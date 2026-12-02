@@ -5,7 +5,7 @@ metadata:
   namespace: mongodb
 spec:
   members: 3
-  version: "9.0.2-ent"
+  version: "9.0.8-ent"
   opsManager:
     configMapRef:
       name: demo-project
