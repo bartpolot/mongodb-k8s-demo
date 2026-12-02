@@ -1,0 +1,39 @@
+apiVersion: mongodb.com/v1
+kind: MongoDB
+metadata:
+  name: rs0
+  namespace: mongodb
+spec:
+  members: 3
+  version: "9.0.2-ent"
+  opsManager:
+    configMapRef:
+      name: demo-project
+  credentials: apikey
+  type: ReplicaSet
+  persistent: true
+  security:
+    tls:
+      enabled: true
+      ca: rs0-ca
+    authentication:
+      enabled: true
+      ignoreUnknownUsers: true
+      modes: [ "SCRAM-SHA-256", "X509" ]
+      agents:
+        mode: "X509"
+  externalAccess: {}
+  podSpec:
+    podTemplate:
+      spec:
+        containers:
+          - name: mongodb-enterprise-database
+            resources:
+              requests:
+                cpu: "1"
+                memory: "4Gi"
+                ephemeral-storage: "4Gi"
+              limits:
+                cpu: "1"
+                memory: "4Gi"
+                ephemeral-storage: "4Gi"

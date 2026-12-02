@@ -1,0 +1,18 @@
+apiVersion: mongodb.com/v1
+kind: MongoDBUser
+metadata:
+  name: user0
+  namespace: mongodb
+spec:
+  username: "user0"
+  db: "admin"
+  mongodbResourceRef:
+    name: "rs0"
+  passwordSecretKeyRef:
+    name: "user0-pwd"
+    key: "password"
+  roles:
+    - db: "admin"
+      name: "userAdminAnyDatabase"
+    - db: "admin"
+      name: "readWriteAnyDatabase"

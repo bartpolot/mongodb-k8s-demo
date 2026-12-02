@@ -1,0 +1,23 @@
+[req]
+distinguished_name = req_distinguished_name
+req_extensions = v3_req
+
+[req_distinguished_name]
+
+[v3_req]
+basicConstraints = CA:FALSE
+keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+extendedKeyUsage = serverAuth, clientAuth
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = *.rs0-svc.mongodb.svc.cluster.local
+DNS.2 = rs0-svc.mongodb.svc.cluster.local
+DNS.3 = localhost
+DNS.4 = rs0-0.rs0-svc.mongodb.svc.cluster.local
+DNS.5 = rs0-1.rs0-svc.mongodb.svc.cluster.local
+DNS.6 = rs0-2.rs0-svc.mongodb.svc.cluster.local
+DNS.7 = *.rs0-search-svc.mongodb.svc.cluster.local
+DNS.8 = *.rs0-search-search-0-svc.mongodb.svc.cluster.local
+DNS.9 = rs0-search-search-0-proxy-svc.mongodb.svc.cluster.local
+DNS.10 = *.mongodb.svc.cluster.local

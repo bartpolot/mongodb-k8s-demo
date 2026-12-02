@@ -1,0 +1,17 @@
+project_id   = "YOUR_PROJECT_ID"
+region       = "europe-west1"		# Belgium - cheapest
+zone         = "europe-west1-b"
+cluster_name = "mck-demo"
+
+# Network access protection: only this IPv4 CIDR can reach the GKE API server
+# and external LoadBalancer services (replace with e.g. "<YOUR_PUBLIC_IP>/32")
+allowed_cidr = "203.0.113.0/24"
+
+# Worker nodes
+node_count     = 3
+# Worker node sizing
+node_cpus      = 8
+node_ram_gb    = 32
+machine_series = "e2"
+disk_size_gb   = 100
+disk_type      = "pd-balanced"		# use pd-ssd for extra IOPS (+70% cost, 6000 IOPS +30/GB)

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rs0-search-search-sync-source-password
+  namespace: mongodb
+type: Opaque
+stringData:
+  password: "PLACEHOLDER_PASSWORD"

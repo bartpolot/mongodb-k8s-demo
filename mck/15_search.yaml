@@ -1,0 +1,30 @@
+apiVersion: mongodb.com/v1
+kind: MongoDBSearch
+metadata:
+  name: rs0-search
+  namespace: mongodb
+spec:
+  source:
+    mongodbResourceRef:
+      name: rs0
+    passwordSecretRef:
+      name: rs0-search-search-sync-source-password
+  security:
+    tls:
+      certificateKeySecretRef:
+        name: rs0-cert
+  clusters:
+    - replicas: 1
+      resourceRequirements:
+        requests:
+          cpu: "1"
+          memory: "4Gi"
+          ephemeral-storage: "4Gi"
+        limits:
+          cpu: "1"
+          memory: "4Gi"
+          ephemeral-storage: "4Gi"
+      persistence:
+        single:
+          storage: 10Gi
+          storageClass: premium-rwo

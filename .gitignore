@@ -1,0 +1,41 @@
+# Terraform
+**/.terraform/*
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# MCK local credentials & generated manifests
+mck/config.env
+mck/03_opsmgr_secret.yaml
+mck/06_operator_api_secret.yaml
+mck/07_project.yaml
+mck/10_user_pwd.yaml
+mck/13_search_passwd.yaml
+
+# Generated TLS / OpenSSL artifacts (mck/certs/san.cnf is intentionally tracked)
+*.key
+*.crt
+*.csr
+*.srl
+*.pem
+mck/certs/san.ext
+mck/util/san.ext
+
+# Editor / OS backups & scratch files
+*~
+#*#
+*.swp
+*.swo
+.DS_Store
+.idea/
+.vscode/

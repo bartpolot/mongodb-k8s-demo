@@ -1,0 +1,20 @@
+apiVersion: mongodb.com/v1
+kind: MongoDBUser
+metadata:
+  name: search-user
+  namespace: mongodb
+spec:
+  username: "search-sync-source"
+  db: "admin"
+  mongodbResourceRef:
+    name: "rs0"
+  passwordSecretKeyRef:
+    name: "rs0-search-search-sync-source-password"
+    key: "password"
+  roles:
+    - db: "admin"
+      name: "userAdminAnyDatabase"
+    - db: "admin"
+      name: "readWriteAnyDatabase"
+    - db: "admin"
+      name: "searchCoordinator"
