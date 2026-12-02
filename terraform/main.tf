@@ -123,10 +123,6 @@ resource "google_container_cluster" "mck_cluster" {
   network    = google_compute_network.mck_vpc.id
   subnetwork = google_compute_subnetwork.mck_subnet.id
 
-  # Use a separately managed node pool so node sizing can be updated cleanly
-  remove_default_node_pool = true
-  initial_node_count       = 1
-
   deletion_protection = false
 
   # Prevent GKE from creating 0.0.0.0/0 firewall rules for LoadBalancer Services;
@@ -159,39 +155,57 @@ resource "google_container_cluster" "mck_cluster" {
     }
   }
 
+  node_pool {
+    name       = "${var.cluster_name}-pool"
+    node_count = var.node_count
+
+    network_config {
+      enable_private_nodes = true
+    }
+
+    node_config {
+      machine_type = local.machine_type
+      disk_size_gb = var.disk_size_gb
+      disk_type    = var.disk_type
+
+      tags = [local.node_network_tag]
+
+      oauth_scopes = [
+        "https://www.googleapis.com/auth/cloud-platform"
+      ]
+
+      labels = {
+        workload = "mongodb-mck-demo"
+      }
+    }
+
+    management {
+      auto_repair  = true
+      auto_upgrade = true
+    }
+  }
+
   depends_on = [
     google_compute_router_nat.mck_nat,
   ]
 }
 
-resource "google_container_node_pool" "primary_nodes" {
-  name       = "${var.cluster_name}-pool"
-  location   = var.zone
-  cluster    = google_container_cluster.mck_cluster.name
-  node_count = var.node_count
-
-  network_config {
-    enable_private_nodes = true
+# Remove the PodDisruptionBudget before cluster teardown so GKE never deadlocks
+# waiting to evict MongoDB pods during destroy.
+resource "terraform_data" "cleanup_pdb_on_destroy" {
+  input = {
+    cluster_name = google_container_cluster.mck_cluster.name
+    zone         = google_container_cluster.mck_cluster.location
+    project_id   = var.project_id
   }
 
-  node_config {
-    machine_type = local.machine_type
-    disk_size_gb = var.disk_size_gb
-    disk_type    = var.disk_type
-
-    tags = [local.node_network_tag]
-
-    oauth_scopes = [
-      "https://www.googleapis.com/auth/cloud-platform"
-    ]
-
-    labels = {
-      workload = "mongodb-mck-demo"
-    }
-  }
-
-  management {
-    auto_repair  = true
-    auto_upgrade = true
+  provisioner "local-exec" {
+    when    = destroy
+    command = <<-EOT
+      gcloud container clusters get-credentials "${self.input.cluster_name}" \
+        --zone "${self.input.zone}" \
+        --project "${self.input.project_id}" >/dev/null 2>&1 && \
+      kubectl delete pdb --all -n mongodb --ignore-not-found=true --timeout=30s || true
+    EOT
   }
 }

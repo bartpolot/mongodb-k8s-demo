@@ -16,7 +16,7 @@ output "zone" {
 
 output "node_count" {
   description = "Number of nodes in the primary node pool"
-  value       = google_container_node_pool.primary_nodes.node_count
+  value       = google_container_cluster.mck_cluster.node_pool[0].node_count
 }
 
 output "machine_type" {
