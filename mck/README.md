@@ -20,7 +20,7 @@ All Kubernetes resources are deployed into the `mongodb` namespace:
 
 ## File-by-File Reference
 
-Files `00_` through `17_` form the linear deployment workflow. Secret templates live in `templates/`, OpenSSL SAN config and generated TLS certificates live in `certs/`, and optional utilities and TLS troubleshooting helpers live in `util/`.
+Files `00_` through `18_` form the linear deployment workflow. Secret templates live in `templates/`, OpenSSL SAN config and generated TLS certificates live in `certs/`, and optional utilities and TLS troubleshooting helpers live in `util/`.
 
 ### 1. Credentials, Operator & Cluster Foundation (`00_` – `02_`)
 
@@ -101,7 +101,7 @@ Files `00_` through `17_` form the linear deployment workflow. Secret templates 
 
 ---
 
-### 5. MongoDB Search, Sample Data & Client Access (`15_` – `17_`)
+### 5. MongoDB Search, Sample Data & Client Access (`15_` – `18_`)
 
 - **`15_search.yaml`**
   Deploys `MongoDBSearch/rs0-search`, provisioning a `mongot` search node (`1` vCPU / `4Gi` RAM, `10Gi` `premium-rwo` persistent volume) configured with TLS (`Secret/rs0-cert`) and syncing from `MongoDB/rs0` via `Secret/rs0-search-search-sync-source-password`. Automatically configures `rs0` with the required `mongotHost` / search `setParameter` settings.
@@ -111,6 +111,9 @@ Files `00_` through `17_` form the linear deployment workflow. Secret templates 
 
 - **`17_connect.sh`**
   Sources `config.env` and opens an interactive `mongosh` shell inside pod `rs0-0` connected over TLS as `root` to the `catalog` database on `rs0`, ready to create search indexes (`db.products.createSearchIndex(...)`) and run `$search` aggregation queries.
+
+- **`18_connection_string.sh`**
+  Sources `config.env`, detects the current `PRIMARY` pod on `rs0`, queries the external `LoadBalancer` IPs (`rs0-{0..2}-svc-external`), and prints ready-to-use MongoDB connection strings (including username, password, and local `certs/ca.crt` path) for **MongoDB Compass**, local `mongosh`, or local application code. Pass `--raw` (or `-r`) to output only the direct connection URI.
 
 ---
 

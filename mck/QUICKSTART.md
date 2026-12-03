@@ -78,8 +78,11 @@ kubectl logs -f pod/product-client -n mongodb
 # Optional: also load official MongoDB sample datasets (sample_mflix, etc.)
 ./util/load_sample_dataset.sh
 
-# Connect to rs0 with mongosh over TLS (uses PASSWORD from config.env)
+# Connect to rs0 with mongosh over TLS inside rs0-0 (uses PASSWORD from config.env)
 ./17_connect.sh
+
+# Print external connection string (with username, password, and TLS CA path) for MongoDB Compass or local code
+./18_connection_string.sh
 ```
 
 Inside `mongosh`:
